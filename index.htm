@@ -1,0 +1,174 @@
+<HTML> 
+<HEAD>
+<TITLE> THE RED BALOON </TITLE>
+<style>
+        body { 
+            margin: 40px;
+            background-image: url("3.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+    </style>
+<H1 class="white-text center"> THE RED BALOON </H1> <HR>
+</HEAD>
+<BODY>
+<div class="container">
+    <img src="trb.png">
+    <H2 class="white-text"> <B> Duration: </B> 34m | 1956 | IMDb rating: 8.1/10  <BR> <BR> A red balloon with a mind of its own follows a little boy around the streets of Paris. </H2>
+    
+
+</div>
+<HR>
+<H3 class="white-text"> <B> <U> The Red Balloon </U> </B> is a 1956 French fantasy comedy-drama featurette. The Red Balloon follows Pascal, a young boy living in Paris who discovers a mysterious red balloon that seems to have a life of its own. The balloon faithfully follows him through the city, accompanying him to school, home, and church, often causing trouble and drawing attention. Other children grow jealous of the balloon, and despite Pascal’s attempts to protect it, a gang of boys eventually destroys it. In the film’s magical ending, balloons from all over Paris gather and lift Pascal into the sky, carrying him away over the city. The film is a gentle, almost wordless tale that celebrates imagination, childhood innocence, and quiet wonder. </H3>
+<HR>
+<H2 class="white-text"> <U>  Director: </U> </H2> 
+<H3 class="white-text"> Albert Lamorisse </H3>
+<BR> 
+<H2 class="white-text"> <U>  Writer: </U> </H2> 
+<H3 class="white-text"> Albert Lamorisse </H3>
+<BR>
+<H2 class="white-text"> <U>  Starring: </U> </H2> 
+<H3 class="white-text"> Pascal Lamorisse </H3>
+<H3 class="white-text"> Sabine Lamorisse </H3>
+<H3 class="white-text"> Georges Sellier </H3>
+<BR>
+<HR>
+<h2 class="white-text"><u>Trailer:</u></h2>
+
+<div class="video-container">
+  <video id="myVideo" width="640" height="360">
+    <source src="the_red_balloon.mp4" type="video/mp4">
+    Το πρόγραμμα περιήγησής σας δεν υποστηρίζει το βίντεο.
+  </video>
+
+  <!-- Progress bar πάνω από όλα -->
+  <div class="progress-container">
+    <label class="white-text">Progress:</label>
+    <input type="range" id="progressBar" min="0" max="100" value="0">
+  </div>
+
+  <!-- Controls κάτω από το progress bar -->
+  <div class="controls">
+    <button onclick="playVideo()">Play</button>
+    <button onclick="pauseVideo()">Pause</button>
+    <button onclick="muteVideo()">Mute/Unmute</button>
+    <button onclick="toggleFullScreen()">Fullscreen</button>
+
+    <!-- Volume slider δίπλα από τα κουμπιά -->
+    <label class="white-text">Volume:
+      <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="1">
+    </label>
+  </div>
+</div>
+
+<style>
+  /* Container του βίντεο */
+  .video-container {
+    width: 640px;
+    position: relative;
+    margin-top: 10px;
+    background-color: black;
+    padding: 10px;
+  }
+
+  /* Progress bar πάνω από όλα */
+  .progress-container {
+    margin-top: 5px;
+    margin-bottom: 10px;
+  }
+
+  /* Controls κάτω από progress bar */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button {
+    margin-right: 5px;
+  }
+
+  input[type="range"] {
+    vertical-align: middle;
+  }
+
+  /* Λευκά γράμματα για labels */
+  .white-text {
+    color: white;
+    font-weight: bold;
+  }
+
+  /* Κάνουμε τον slider του ήχου και progress πιο εμφανή */
+  #progressBar, #volumeControl {
+    width: 200px;
+  }
+</style>
+
+<script>
+const video = document.getElementById("myVideo");
+const progressBar = document.getElementById("progressBar");
+const volumeControl = document.getElementById("volumeControl");
+
+// Play / Pause / Mute / Volume
+function playVideo() {
+  video.play();
+}
+
+function pauseVideo() {
+  video.pause();
+}
+
+function muteVideo() {
+  video.muted = !video.muted;
+}
+
+volumeControl.addEventListener('input', () => {
+  video.volume = volumeControl.value;
+});
+
+// Fullscreen
+function toggleFullScreen() {
+  if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitRequestFullscreen) { /* Safari */
+    video.webkitRequestFullscreen();
+  } else if (video.msRequestFullscreen) { /* IE11 */
+    video.msRequestFullscreen();
+  }
+}
+
+// Update progress bar while playing
+video.addEventListener('timeupdate', () => {
+  const value = (100 / video.duration) * video.currentTime;
+  progressBar.value = value;
+});
+
+// Seek video when slider is moved
+progressBar.addEventListener('input', () => {
+  video.currentTime = video.duration * (progressBar.value / 100);
+});
+</script>
+<style>
+  .white-text {
+    color: white;
+  }
+</style>
+<style>
+  .center {
+    text-align: center;
+  }
+</style>
+<style>
+  body {
+    margin: 100px;   
+  }
+</style>
+<style>
+.container {
+    display: flex;           
+    align-items: flex-start; 
+    gap: 20px;              
+}
+</style>
+</BODY>
+</HTML>
